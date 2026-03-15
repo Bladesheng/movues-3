@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Movues.Api.Data;
 using Movues.Api.Models;
 
@@ -127,12 +128,26 @@ public class ImportService(
     private async Task CleanupMoviesAsync(AppDbContext dbContext)
     {
         logger.LogInformation("[Movies cleanup] Starting cleanup.");
-        logger.LogInformation("[Movies cleanup] Cleanup done.");
+
+        var cutoff = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(-90));
+
+        var deleted = await dbContext.Movies
+            .Where(m => m.ReleaseDate < cutoff)
+            .ExecuteDeleteAsync();
+
+        logger.LogInformation("[Movies cleanup] Deleted {count} movies.", deleted);
     }
 
     private async Task CleanupTvSeriesAsync(AppDbContext dbContext)
     {
         logger.LogInformation("[TV cleanup] Starting cleanup.");
-        logger.LogInformation("[TV cleanup] Cleanup done.");
+
+        var cutoff = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(-90));
+
+        var deleted = await dbContext.TvSeries
+            .Where(t => t.ReleaseDate < cutoff)
+            .ExecuteDeleteAsync();
+
+        logger.LogInformation("[TV cleanup] Deleted {count} tv series.", deleted);
     }
 }
