@@ -1,12 +1,12 @@
 using System.Text.Json.Serialization;
 
-namespace Movues.Api.Models;
+namespace Movues.Api.Models.Tmdb;
 
-public sealed class TmdbMovie
+public sealed class TmdbTv
 {
     [JsonPropertyName("id")] public int Id { get; init; }
 
-    [JsonPropertyName("title")] public required string Title { get; init; }
+    [JsonPropertyName("name")] public required string Name { get; init; }
 
     [JsonPropertyName("poster_path")] public string? PosterPath { get; init; }
 
@@ -16,7 +16,7 @@ public sealed class TmdbMovie
 
     [JsonPropertyName("vote_count")] public int VoteCount { get; init; }
 
-    [JsonPropertyName("release_date")] public required string ReleaseDate { get; init; }
+    [JsonPropertyName("first_air_date")] public required string FirstAirDate { get; init; }
 
     [JsonPropertyName("genre_ids")] public required List<int> GenreIds { get; init; }
 }

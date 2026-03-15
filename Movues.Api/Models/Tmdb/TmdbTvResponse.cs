@@ -1,12 +1,12 @@
 using System.Text.Json.Serialization;
 
-namespace Movues.Api.Models;
+namespace Movues.Api.Models.Tmdb;
 
-public sealed class TmdbMovieResponse
+public sealed class TmdbTvResponse
 {
     [JsonPropertyName("page")] public int Page { get; init; }
 
-    [JsonPropertyName("results")] public required List<TmdbMovie> Results { get; init; }
+    [JsonPropertyName("results")] public required List<TmdbTv> Results { get; init; }
 
     [JsonPropertyName("total_pages")] public int TotalPages { get; init; }
 

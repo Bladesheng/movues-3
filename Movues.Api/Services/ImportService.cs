@@ -1,7 +1,11 @@
+using Movues.Api.Data;
+using Movues.Api.Models;
+
 namespace Movues.Api.Services;
 
 public class ImportService(
     TmdbService tmdbService,
+    IServiceScopeFactory scopeFactory,
     ILogger<ImportService> logger
 )
     : BackgroundService
@@ -12,10 +16,13 @@ public class ImportService(
 
         do
         {
-            await ImportMoviesAsync();
-            await ImportTvSeriesAsync();
-            await CleanupMoviesAsync();
-            await CleanupTvSeriesAsync();
+            using var scope = scopeFactory.CreateScope();
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+            await ImportMoviesAsync(dbContext);
+            await ImportTvSeriesAsync(dbContext);
+            await CleanupMoviesAsync(dbContext);
+            await CleanupTvSeriesAsync(dbContext);
         } while
         (
             await timer.WaitForNextTickAsync(ct)
@@ -23,7 +30,7 @@ public class ImportService(
     }
 
 
-    private async Task ImportMoviesAsync()
+    private async Task ImportMoviesAsync(AppDbContext dbContext)
     {
         logger.LogInformation("[Movies import] Starting import.");
 
@@ -38,9 +45,23 @@ public class ImportService(
                 if (result.PosterPath == null || result.Popularity < 5)
                     continue;
 
-                // todo updated/create Movie in db
-                Console.WriteLine(result.Title);
+                var movie = await dbContext.Movies.FindAsync(result.Id);
+                if (movie == null)
+                {
+                    movie = new Movie();
+                    dbContext.Movies.Add(movie);
+                }
+
+                movie.Id = result.Id;
+                movie.Name = result.Title;
+                movie.PosterPath = result.PosterPath;
+                movie.Popularity = (int)Math.Round(result.Popularity);
+                movie.VoteAverage = (int)Math.Round(result.VoteAverage * 10);
+                movie.VoteCount = result.VoteCount;
+                movie.ReleaseDate = DateOnly.Parse(result.ReleaseDate);
             }
+
+            await dbContext.SaveChangesAsync();
 
             logger.LogInformation(
                 "[Movies import] Processed page {Page}/{Pages}.",
@@ -48,9 +69,7 @@ public class ImportService(
                 response.TotalPages
             );
 
-            // todo
-            // if (page >= response.TotalPages) break;
-            if (page >= 5) break;
+            if (page >= response.TotalPages) break;
 
             page++;
         }
@@ -58,19 +77,60 @@ public class ImportService(
         logger.LogInformation("[Movies import] Import done.");
     }
 
-    private async Task ImportTvSeriesAsync()
+    private async Task ImportTvSeriesAsync(AppDbContext dbContext)
     {
         logger.LogInformation("[TV import] Starting import.");
+
+        var page = 1;
+
+        while (true)
+        {
+            var response = await tmdbService.GetTvSeriesAsync(page);
+
+            foreach (var result in response.Results)
+            {
+                if (result.PosterPath == null || result.Popularity < 5)
+                    continue;
+
+                var tvSeries = await dbContext.TvSeries.FindAsync(result.Id);
+                if (tvSeries == null)
+                {
+                    tvSeries = new TvSeries();
+                    dbContext.TvSeries.Add(tvSeries);
+                }
+
+                tvSeries.Id = result.Id;
+                tvSeries.Name = result.Name;
+                tvSeries.PosterPath = result.PosterPath;
+                tvSeries.Popularity = (int)Math.Round(result.Popularity);
+                tvSeries.VoteAverage = (int)Math.Round(result.VoteAverage * 10);
+                tvSeries.VoteCount = result.VoteCount;
+                tvSeries.ReleaseDate = DateOnly.Parse(result.FirstAirDate);
+            }
+
+            await dbContext.SaveChangesAsync();
+
+            logger.LogInformation(
+                "[TV import] Processed page {Page}/{Pages}.",
+                page,
+                response.TotalPages
+            );
+
+            if (page >= response.TotalPages) break;
+
+            page++;
+        }
+
         logger.LogInformation("[TV import] Import done.");
     }
 
-    private async Task CleanupMoviesAsync()
+    private async Task CleanupMoviesAsync(AppDbContext dbContext)
     {
         logger.LogInformation("[Movies cleanup] Starting cleanup.");
         logger.LogInformation("[Movies cleanup] Cleanup done.");
     }
 
-    private async Task CleanupTvSeriesAsync()
+    private async Task CleanupTvSeriesAsync(AppDbContext dbContext)
     {
         logger.LogInformation("[TV cleanup] Starting cleanup.");
         logger.LogInformation("[TV cleanup] Cleanup done.");

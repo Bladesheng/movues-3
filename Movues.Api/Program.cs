@@ -1,7 +1,17 @@
 using System.Net.Http.Headers;
+using Microsoft.EntityFrameworkCore;
+using Movues.Api.Data;
 using Movues.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var connectionString = builder.Configuration.GetConnectionString("DbPath") ??
+                       throw new InvalidOperationException(
+                           "`DbPath` connection string not found");
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite(connectionString)
+);
 
 builder.Services.AddControllers();
 
@@ -23,5 +33,11 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await new GenreSeeder(dbContext).RunAsync();
+}
 
 app.Run();
