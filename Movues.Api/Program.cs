@@ -28,6 +28,8 @@ builder.Services.AddHttpClient<TmdbService>(client =>
     );
 });
 
+builder.Services.AddScoped<ImdbService>();
+
 var app = builder.Build();
 
 app.UseHttpsRedirection();
