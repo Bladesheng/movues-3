@@ -1,9 +1,14 @@
+using System.Text.Json;
 using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.Extensions.Caching.Memory;
 using Movues.Api.Models.Tmdb;
 
 namespace Movues.Api.Services;
 
-public class TmdbService(HttpClient client)
+public class TmdbService(
+    HttpClient client,
+    IMemoryCache cache
+)
 {
     public async Task<TmdbMovieResponse> GetMoviesAsync(int page)
     {
@@ -45,5 +50,30 @@ public class TmdbService(HttpClient client)
 
         return await response.Content.ReadFromJsonAsync<TmdbTvResponse>() ??
                throw new Exception("Failed to deserialize TMDB response");
+    }
+
+    public async Task<JsonElement> GetDetailsAsync(string mediaType, string id)
+    {
+        var cacheKey = $"tmdb_details_{mediaType}_{id}";
+        if (cache.TryGetValue(cacheKey, out JsonElement cachedDetails))
+            return cachedDetails;
+
+        var url = QueryHelpers.AddQueryString(
+            $"{mediaType}/{id}",
+            new Dictionary<string, string?>
+            {
+                ["append_to_response"] = "videos,credits,keywords,images,external_ids",
+                ["language"] = "en-US"
+            }
+        );
+
+        var response = await client.GetAsync(url);
+        response.EnsureSuccessStatusCode();
+
+        var details = await response.Content.ReadFromJsonAsync<JsonElement>();
+
+        cache.Set(cacheKey, details, TimeSpan.FromDays(1));
+
+        return details;
     }
 }
