@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http.Headers;
 using Microsoft.EntityFrameworkCore;
 using Movues.Api.Data;
@@ -29,6 +30,16 @@ builder.Services.AddHttpClient<TmdbService>(client =>
 });
 
 builder.Services.AddScoped<ImdbService>();
+
+builder.Services.AddScoped<CsfdService>();
+builder.Services.AddHttpClient<CsfdService>()
+    .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+    {
+        AutomaticDecompression = DecompressionMethods.GZip |
+                                 DecompressionMethods.Brotli |
+                                 DecompressionMethods.Deflate
+    });
+
 
 var app = builder.Build();
 

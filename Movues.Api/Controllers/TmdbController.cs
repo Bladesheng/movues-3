@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Movues.Api.Models;
 using Movues.Api.Services;
 
 namespace Movues.Api.Controllers;
@@ -11,7 +12,7 @@ public class TmdbController(
 {
     [HttpGet("{mediaType}/{id}")]
     public async Task<IActionResult> Detail(
-        string mediaType,
+        MediaType mediaType,
         string id
     )
     {

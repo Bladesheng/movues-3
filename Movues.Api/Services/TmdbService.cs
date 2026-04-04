@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Caching.Memory;
+using Movues.Api.Models;
 using Movues.Api.Models.Tmdb;
 
 namespace Movues.Api.Services;
@@ -52,14 +53,14 @@ public class TmdbService(
                throw new Exception("Failed to deserialize TMDB response");
     }
 
-    public async Task<JsonElement> GetDetailsAsync(string mediaType, string id)
+    public async Task<JsonElement> GetDetailsAsync(MediaType mediaType, string id)
     {
         var cacheKey = $"tmdb_details_{mediaType}_{id}";
         if (cache.TryGetValue(cacheKey, out JsonElement cachedDetails))
             return cachedDetails;
 
         var url = QueryHelpers.AddQueryString(
-            $"{mediaType}/{id}",
+            $"{mediaType.ToString().ToLower()}/{id}",
             new Dictionary<string, string?>
             {
                 ["append_to_response"] = "videos,credits,keywords,images,external_ids",
