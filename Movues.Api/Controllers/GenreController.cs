@@ -7,7 +7,7 @@ namespace Movues.Api.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-public class GenresController(
+public class GenreController(
     AppDbContext dbContext
 ) : ControllerBase
 {

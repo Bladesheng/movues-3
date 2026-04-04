@@ -46,7 +46,10 @@ public class ImportService(
                 if (result.PosterPath == null || result.Popularity < 5)
                     continue;
 
-                var movie = await dbContext.Movies.FindAsync(result.Id);
+                var movie = await dbContext.Movies
+                    .Include(m => m.Genres)
+                    .FirstOrDefaultAsync(m => m.Id == result.Id);
+
                 if (movie == null)
                 {
                     movie = new Movie();
@@ -60,6 +63,9 @@ public class ImportService(
                 movie.VoteAverage = (int)Math.Round(result.VoteAverage * 10);
                 movie.VoteCount = result.VoteCount;
                 movie.ReleaseDate = DateOnly.Parse(result.ReleaseDate);
+                movie.Genres = await dbContext.Genres
+                    .Where(g => result.GenreIds.Contains(g.Id))
+                    .ToListAsync();
             }
 
             await dbContext.SaveChangesAsync();
@@ -93,7 +99,10 @@ public class ImportService(
                 if (result.PosterPath == null || result.Popularity < 5)
                     continue;
 
-                var tvSeries = await dbContext.TvSeries.FindAsync(result.Id);
+                var tvSeries = await dbContext.TvSeries
+                    .Include(t => t.Genres)
+                    .FirstOrDefaultAsync(t => t.Id == result.Id);
+
                 if (tvSeries == null)
                 {
                     tvSeries = new TvSeries();
@@ -107,6 +116,9 @@ public class ImportService(
                 tvSeries.VoteAverage = (int)Math.Round(result.VoteAverage * 10);
                 tvSeries.VoteCount = result.VoteCount;
                 tvSeries.ReleaseDate = DateOnly.Parse(result.FirstAirDate);
+                tvSeries.Genres = await dbContext.Genres
+                    .Where(g => result.GenreIds.Contains(g.Id))
+                    .ToListAsync();
             }
 
             await dbContext.SaveChangesAsync();
