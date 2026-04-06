@@ -7,7 +7,6 @@
 		"module": "ESNext",
 		"baseUrl": ".",
 		"paths": {
-			"#/*": ["./src/*"],
 			"@/*": ["./src/*"]
 		},
 		"lib": ["esnext", "DOM", "DOM.Iterable"],

@@ -22,6 +22,10 @@ const config = defineConfig({
 			presets: [reactCompilerPreset()],
 		}),
 	],
+
+	resolve: {
+		tsconfigPaths: true,
+	},
 });
 
 export default config;

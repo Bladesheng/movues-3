@@ -1,17 +1,33 @@
-import {Outlet, createRootRoute} from '@tanstack/react-router';
+import '../styles.css';
+import {createRootRouteWithContext, Link, Outlet} from '@tanstack/react-router';
 import {TanStackRouterDevtoolsPanel} from '@tanstack/react-router-devtools';
 import {TanStackDevtools} from '@tanstack/react-devtools';
 import {ReactQueryDevtoolsPanel} from '@tanstack/react-query-devtools';
+import type {QueryClient} from '@tanstack/react-query';
 
-import '../styles.css';
-
-export const Route = createRootRoute({
+export const Route = createRootRouteWithContext<{
+	queryClient: QueryClient;
+}>()({
 	component: RootComponent,
 });
 
 function RootComponent() {
 	return (
 		<>
+			<nav>
+				<Link to="/movie" className="btn btn-primary" search={{page: 1}}>
+					Movies
+				</Link>
+
+				<Link to="/tv" className="btn btn-primary">
+					TV Shows
+				</Link>
+
+				<Link to="/settings" className="btn btn-primary">
+					<span className="icon-[heroicons--cog-6-tooth]"></span>
+				</Link>
+			</nav>
+
 			<Outlet />
 
 			<TanStackDevtools
