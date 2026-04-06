@@ -40,10 +40,22 @@ builder.Services.AddHttpClient<CsfdService>()
                                  DecompressionMethods.Deflate
     });
 
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy
+            .AllowAnyOrigin()
+            .AllowAnyMethod()
+            .AllowAnyHeader();
+    });
+});
 
 var app = builder.Build();
 
 app.UseHttpsRedirection();
+
+app.UseCors(); 
 
 app.UseAuthorization();
 
