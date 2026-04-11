@@ -2,6 +2,7 @@ import {createFileRoute} from '@tanstack/react-router';
 import {genresQueryOptions, moviesQueryOptions} from '@/utils/utils.ts';
 import {useSuspenseQuery} from '@tanstack/react-query';
 import {z} from 'zod';
+import {MediaGrid} from '@/components/MediaGrid.tsx';
 
 const searchSchema = z.object({
 	page: z.number().min(1).catch(1),
@@ -23,7 +24,6 @@ export const Route = createFileRoute('/movie/')({
 
 function MovieIndex() {
 	const {page} = Route.useSearch();
-	const navigate = Route.useNavigate();
 
 	const genresQuery = useSuspenseQuery(genresQueryOptions);
 	const moviesQuery = useSuspenseQuery(
@@ -44,29 +44,12 @@ function MovieIndex() {
 			</div>
 			<hr />
 			<div>
-				<div>
-					{moviesQuery.data.movies.map((genre) => (
-						<div key={genre.id}>{genre.name}</div>
-					))}
-				</div>
-			</div>
-			<hr />
-			<div>
-				<button
-					disabled={page === 1}
-					onClick={() => navigate({search: (prev) => ({...prev, page: prev.page - 1})})}
-					className="btn"
-				>
-					« Previous
-				</button>
-				<span>Page {page}</span>
-				<button
-					disabled={moviesQuery.data.currentPage >= moviesQuery.data.pageCount}
-					onClick={() => navigate({search: (prev) => ({...prev, page: prev.page + 1})})}
-					className="btn"
-				>
-					Next »
-				</button>
+				<MediaGrid
+					mediaType="movie"
+					media={moviesQuery.data.movies}
+					currentPage={moviesQuery.data.currentPage}
+					maxPage={moviesQuery.data.pageCount}
+				/>
 			</div>
 		</main>
 	);
