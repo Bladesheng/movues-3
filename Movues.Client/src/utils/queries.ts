@@ -7,7 +7,7 @@ type IGenre = {
 	name: string;
 };
 
-type IMovie = {
+type IMedia = {
 	id: number;
 	name: string;
 	posterPath: string;
@@ -17,7 +17,15 @@ type IMovie = {
 };
 
 type IMoviesResponse = {
-	movies: IMovie[];
+	movies: IMedia[];
+	currentPage: number;
+	pageSize: number;
+	totalCount: number;
+	pageCount: number;
+};
+
+type ITvResponse = {
+	tvSeries: IMedia[];
 	currentPage: number;
 	pageSize: number;
 	totalCount: number;
@@ -42,6 +50,17 @@ export function moviesQueryOptions({page}: {page: number}) {
 		queryFn: async () => {
 			const res = await fetch(`${baseUrl}/movie?page=${page}`);
 			const data: IMoviesResponse = await res.json();
+			return data;
+		},
+	});
+}
+
+export function tvQueryOptions({page}: {page: number}) {
+	return queryOptions({
+		queryKey: ['tv', page],
+		queryFn: async () => {
+			const res = await fetch(`${baseUrl}/tvSeries?page=${page}`);
+			const data: ITvResponse = await res.json();
 			return data;
 		},
 	});

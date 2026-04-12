@@ -1,12 +1,8 @@
 import {createFileRoute} from '@tanstack/react-router';
-import {genresQueryOptions, moviesQueryOptions} from '@/utils/utils.ts';
+import {genresQueryOptions, moviesQueryOptions} from '@/utils/queries.ts';
 import {useSuspenseQuery} from '@tanstack/react-query';
-import {z} from 'zod';
 import {MediaGrid} from '@/components/MediaGrid.tsx';
-
-const searchSchema = z.object({
-	page: z.number().min(1).catch(1),
-});
+import {searchSchema} from '@/utils/schema.ts';
 
 export const Route = createFileRoute('/movie/')({
 	component: MovieIndex,
