@@ -10,7 +10,8 @@
 		"preview": "vite preview",
 		"lint": "eslint",
 		"format": "prettier --write .",
-		"check": "prettier --chgeck . && eslint"
+		"check": "prettier --chgeck . && eslint",
+		"typecheck": "tsc --noEmit"
 	},
 	"packageManager": "pnpm@10.30.3",
 	"devDependencies": {

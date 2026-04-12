@@ -1,4 +1,5 @@
 import {queryOptions} from '@tanstack/react-query';
+import type {ISearchSchema} from '@/utils/schema.ts';
 
 type IGenre = {
 	id: number;
@@ -44,24 +45,36 @@ export const genresQueryOptions = queryOptions({
 	},
 });
 
-export function moviesQueryOptions({page}: {page: number}) {
+export function moviesQueryOptions({searchParams}: {searchParams: ISearchSchema}) {
 	return queryOptions({
-		queryKey: ['movies', page],
+		queryKey: ['movies', searchParams],
 		queryFn: async () => {
-			const res = await fetch(`${baseUrl}/movie?page=${page}`);
+			const res = await fetch(`${baseUrl}/movie?${toSearchParams(searchParams)}`);
 			const data: IMoviesResponse = await res.json();
 			return data;
 		},
 	});
 }
 
-export function tvQueryOptions({page}: {page: number}) {
+export function tvQueryOptions({searchParams}: {searchParams: ISearchSchema}) {
 	return queryOptions({
-		queryKey: ['tv', page],
+		queryKey: ['tv', searchParams],
 		queryFn: async () => {
-			const res = await fetch(`${baseUrl}/tvSeries?page=${page}`);
+			const res = await fetch(`${baseUrl}/tvSeries?${toSearchParams(searchParams)}`);
 			const data: ITvResponse = await res.json();
 			return data;
 		},
 	});
+}
+
+function toSearchParams(searchParams: ISearchSchema): URLSearchParams {
+	const params = new URLSearchParams();
+
+	params.set('page', searchParams.page.toString());
+	params.set('order', searchParams.order);
+	params.set('popularity', searchParams.popularity.toString());
+	params.set('age', searchParams.age.toString());
+	searchParams.genres.forEach((genreId) => params.append('genres', genreId.toString()));
+
+	return params;
 }

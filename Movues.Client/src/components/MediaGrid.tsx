@@ -1,6 +1,7 @@
 import {Link} from '@tanstack/react-router';
 import {PosterCard} from '@/components/PosterCard.tsx';
 import {Pagination} from '@/components/Pagination.tsx';
+import {Filters} from '@/components/Filters.tsx';
 
 export function MediaGrid({
 	media,
@@ -22,16 +23,20 @@ export function MediaGrid({
 }) {
 	return (
 		<div>
+			<Filters mediaType={mediaType} />
+
 			<section className="flex grow flex-col gap-6">
 				<div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4">
 					{media.map((movieOrTv) => {
 						const linkProps =
 							mediaType === 'movie'
 								? {
+										from: '/movie/' as const,
 										to: '/movie/$movieId' as const,
 										params: {movieId: movieOrTv.id.toString()},
 									}
 								: {
+										from: '/tv/' as const,
 										to: '/tv/$tvId' as const,
 										params: {tvId: movieOrTv.id.toString()},
 									};

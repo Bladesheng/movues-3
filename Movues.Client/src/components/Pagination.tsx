@@ -15,7 +15,8 @@ export function Pagination({
 		<div className="join self-center">
 			<Link
 				to={linkTo}
-				search={{page: currentPage - 1}}
+				from={linkTo === '/movie' ? '/movie/' : '/tv/'}
+				search={(prev) => ({...prev, page: currentPage - 1})}
 				className={`join-item btn ${currentPage === 1 ? 'btn-disabled' : ''}`}
 			>
 				« Previous
@@ -30,7 +31,8 @@ export function Pagination({
 					<Link
 						key={page}
 						to={linkTo}
-						search={{page}}
+						from={linkTo === '/movie' ? '/movie/' : '/tv/'}
+						search={(prev) => ({...prev, page: page})}
 						className={`join-item btn ${page === currentPage ? 'btn-active' : ''}`}
 					>
 						{page}
@@ -40,7 +42,8 @@ export function Pagination({
 
 			<Link
 				to={linkTo}
-				search={{page: currentPage + 1}}
+				from={linkTo === '/movie' ? '/movie/' : '/tv/'}
+				search={(prev) => ({...prev, page: currentPage + 1})}
 				className={`join-item btn ${currentPage >= maxPage ? 'btn-disabled' : ''}`}
 			>
 				Next »

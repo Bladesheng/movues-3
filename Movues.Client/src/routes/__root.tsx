@@ -15,7 +15,7 @@ function RootComponent() {
 	return (
 		<>
 			<nav>
-				<Link to="/movie" className="btn btn-primary" search={{page: 1}}>
+				<Link to="/movie" className="btn btn-primary">
 					Movies
 				</Link>
 

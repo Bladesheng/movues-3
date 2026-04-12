@@ -9,35 +9,49 @@ export const Route = createFileRoute('/movie/')({
 
 	validateSearch: searchSchema,
 
-	loaderDeps: ({search}) => ({page: search.page}),
+	loaderDeps: ({search}) => ({
+		page: search.page,
+		order: search.order,
+		popularity: search.popularity,
+		age: search.age,
+		genres: search.genres,
+	}),
 
 	loader: ({context, deps}) =>
 		Promise.all([
 			context.queryClient.ensureQueryData(genresQueryOptions),
-			context.queryClient.ensureQueryData(moviesQueryOptions({page: deps.page})),
+			context.queryClient.ensureQueryData(
+				moviesQueryOptions({
+					searchParams: {
+						page: deps.page,
+						order: deps.order,
+						popularity: deps.popularity,
+						age: deps.age,
+						genres: deps.genres,
+					},
+				})
+			),
 		]),
 });
 
 function MovieIndex() {
-	const {page} = Route.useSearch();
+	const {page, order, popularity, age, genres} = Route.useSearch();
 
-	const genresQuery = useSuspenseQuery(genresQueryOptions);
 	const moviesQuery = useSuspenseQuery(
 		moviesQueryOptions({
-			page,
+			searchParams: {
+				page,
+				order,
+				popularity,
+				age,
+				genres,
+			},
 		})
 	);
 
 	return (
 		<main>
 			movie index
-			<div>
-				{genresQuery.data
-					.filter((g) => g.movie)
-					.map((genre) => (
-						<div key={genre.id}>{genre.name}</div>
-					))}
-			</div>
 			<hr />
 			<div>
 				<MediaGrid

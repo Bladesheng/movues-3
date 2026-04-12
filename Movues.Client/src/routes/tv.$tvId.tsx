@@ -7,5 +7,5 @@ export const Route = createFileRoute('/tv/$tvId')({
 function TvDetail() {
 	const params = Route.useParams();
 
-	return <main>movie detail {params.tvId}</main>;
+	return <main>tv detail {params.tvId}</main>;
 }

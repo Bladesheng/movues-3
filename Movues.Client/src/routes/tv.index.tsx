@@ -9,35 +9,49 @@ export const Route = createFileRoute('/tv/')({
 
 	validateSearch: searchSchema,
 
-	loaderDeps: ({search}) => ({page: search.page}),
+	loaderDeps: ({search}) => ({
+		page: search.page,
+		order: search.order,
+		popularity: search.popularity,
+		age: search.age,
+		genres: search.genres,
+	}),
 
 	loader: ({context, deps}) =>
 		Promise.all([
 			context.queryClient.ensureQueryData(genresQueryOptions),
-			context.queryClient.ensureQueryData(tvQueryOptions({page: deps.page})),
+			context.queryClient.ensureQueryData(
+				tvQueryOptions({
+					searchParams: {
+						page: deps.page,
+						order: deps.order,
+						popularity: deps.popularity,
+						age: deps.age,
+						genres: deps.genres,
+					},
+				})
+			),
 		]),
 });
 
 function TvIndex() {
-	const {page} = Route.useSearch();
+	const {page, order, popularity, age, genres} = Route.useSearch();
 
-	const genresQuery = useSuspenseQuery(genresQueryOptions);
 	const tvQuery = useSuspenseQuery(
 		tvQueryOptions({
-			page,
+			searchParams: {
+				page,
+				order,
+				popularity,
+				age,
+				genres,
+			},
 		})
 	);
 
 	return (
 		<main>
 			tv index
-			<div>
-				{genresQuery.data
-					.filter((g) => g.tv)
-					.map((genre) => (
-						<div key={genre.id}>{genre.name}</div>
-					))}
-			</div>
 			<hr />
 			<div>
 				<MediaGrid
