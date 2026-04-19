@@ -26,43 +26,38 @@ export const Route = createFileRoute('/movie/$movieId')({
 function MovieDetail() {
 	const {movieId} = Route.useParams();
 
-	const tmdbDetailQuery = useSuspenseQuery(
+	const {data: tmdb} = useSuspenseQuery(
 		tmdbDetailQueryOptions({
 			mediaType: 'movie',
 			id: movieId,
 		})
 	);
 
-	const csfdDetailQuery = useSuspenseQuery(
-		csfdDetailQueryOptions({
-			mediaType: 'movie',
-			id: movieId,
-		})
-	);
-
-	const hours = Math.floor(tmdbDetailQuery.data.runtime / 60);
-	const minutes = Math.floor(tmdbDetailQuery.data.runtime % 60);
+	const hours = Math.floor(tmdb.runtime / 60);
+	const minutes = Math.floor(tmdb.runtime % 60);
 	const runtimeText = `${hours} h ${minutes} min`;
 
 	return (
 		<main>
 			movie detail {movieId}
 			<TmdbDetails
-				cast={tmdbDetailQuery.data.credits.cast.slice(0, 10)}
-				createdBy={tmdbDetailQuery.data.credits.crew[0]}
-				genres={tmdbDetailQuery.data.genres}
-				// images={}
-				// imdbId={}
-				// keywords={}
-				name={tmdbDetailQuery.data.title}
-				overview={tmdbDetailQuery.data.overview}
-				posterPath={tmdbDetailQuery.data.poster_path}
-				// voteAverage={}
-				// voteCount={}
-				releaseDate={new Date(tmdbDetailQuery.data.release_date)}
+				cast={tmdb.credits.cast.slice(0, 10)}
+				createdBy={tmdb.credits.crew[0]}
+				genres={tmdb.genres}
+				keywords={tmdb.keywords.keywords}
+				name={tmdb.title}
+				overview={tmdb.overview}
+				posterPath={tmdb.poster_path}
+				voteAverage={tmdb.vote_average}
+				voteCount={tmdb.vote_count}
+				releaseDate={new Date(tmdb.release_date)}
 				runtimeText={runtimeText}
-				tagline={tmdbDetailQuery.data.tagline}
-				// tmdbLink={}
+				tagline={tmdb.tagline}
+				tmdbLink={`https://www.themoviedb.org/movie/${tmdb.id}`}
+				imdbId={tmdb.imdb_id}
+				mediaType="movie"
+				mediaId={movieId}
+				// images={}
 				// videos={}
 			/>
 		</main>

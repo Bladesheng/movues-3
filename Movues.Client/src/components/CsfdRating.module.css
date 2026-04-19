@@ -1,0 +1,32 @@
+.csfdDetails {
+	--csfd-good: #ba0305;
+	--csfd-average: #658db4;
+	--csfd-bad: #535353;
+	--csfd-unknown: #a4a4a4;
+}
+
+:global([data-theme='dark']) .csfdDetails {
+	--csfd-good: #971311;
+	--csfd-bad: #494949;
+	--csfd-unknown: #000;
+}
+
+.colorGood {
+	background-color: var(--csfd-good);
+}
+
+.colorAverage {
+	background-color: var(--csfd-average);
+}
+
+.colorBad {
+	background-color: var(--csfd-bad);
+}
+
+.colorUnknown {
+	background-color: var(--csfd-unknown);
+}
+
+.textGood {
+	color: var(--csfd-good);
+}

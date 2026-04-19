@@ -1,6 +1,7 @@
 import {queryOptions} from '@tanstack/react-query';
 import type {ISearchSchema} from '@/utils/schema.ts';
 import type {AppendToResponse, MovieDetails} from 'tmdb-ts';
+import type {IMediaType} from '@/utils/types.ts';
 
 type IGenre = {
 	id: number;
@@ -44,6 +45,11 @@ type ICsfdDetailResponse = {
 	plot: string;
 };
 
+type IImdbDetailResponse = {
+	rating: string;
+	voteCount: string;
+};
+
 type ITmdbDetailResponse = AppendToResponse<
 	MovieDetails,
 	('videos' | 'credits' | 'keywords' | 'images' | 'external_ids')[],
@@ -84,7 +90,7 @@ export function tvQueryOptions({searchParams}: {searchParams: ISearchSchema}) {
 	});
 }
 
-export function tmdbDetailQueryOptions({mediaType, id}: {mediaType: 'movie' | 'tv'; id: string}) {
+export function tmdbDetailQueryOptions({mediaType, id}: {mediaType: IMediaType; id: string}) {
 	return queryOptions({
 		queryKey: ['tmdb', 'detail', mediaType, id],
 		queryFn: async () => {
@@ -95,7 +101,7 @@ export function tmdbDetailQueryOptions({mediaType, id}: {mediaType: 'movie' | 't
 	});
 }
 
-export function csfdDetailQueryOptions({mediaType, id}: {mediaType: 'movie' | 'tv'; id: string}) {
+export function csfdDetailQueryOptions({mediaType, id}: {mediaType: IMediaType; id: string}) {
 	return queryOptions({
 		queryKey: ['csfd', 'detail', mediaType, id],
 		queryFn: async () => {
@@ -106,12 +112,15 @@ export function csfdDetailQueryOptions({mediaType, id}: {mediaType: 'movie' | 't
 	});
 }
 
-export function imdbDetailQueryOptions({id}: {id: string}) {
+export function imdbDetailQueryOptions({imdbId}: {imdbId: string}) {
 	return queryOptions({
-		queryKey: ['imdb', 'detail', id],
+		queryKey: ['imdb', 'detail', imdbId],
 		queryFn: async () => {
-			const res = await fetch(`${baseUrl}/imdb/${id}`);
-			const data: unknown = await res.json();
+			const res = await fetch(`${baseUrl}/imdb/${imdbId}`);
+			const data: IImdbDetailResponse = await res.json();
+
+			await new Promise((r) => setTimeout(r, 1000));
+
 			return data;
 		},
 	});

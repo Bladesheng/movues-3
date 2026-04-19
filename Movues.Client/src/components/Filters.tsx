@@ -3,8 +3,9 @@ import type {ChangeEvent} from 'react';
 import {useSuspenseQuery} from '@tanstack/react-query';
 import {genresQueryOptions} from '@/utils/queries.ts';
 import {SliderWithInput} from '@/components/SliderWithInput.tsx';
+import type {IMediaType} from '@/utils/types.ts';
 
-export function Filters({mediaType}: {mediaType: 'movie' | 'tv'}) {
+export function Filters({mediaType}: {mediaType: IMediaType}) {
 	const from = mediaType === 'movie' ? '/movie/' : '/tv/';
 
 	const navigate = useNavigate({from});

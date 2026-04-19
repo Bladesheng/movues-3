@@ -2,6 +2,11 @@ import type {Cast, Crew, Genre, Images, Keyword, Network, Video} from 'tmdb-ts';
 import {Card} from '@/components/Card.tsx';
 import {SectionHeading} from '@/components/SectionHeading.tsx';
 import {getDaysLeft, getFullDateFormatted} from '@/utils/date.ts';
+import {RatingRow} from '@/components/RatingRow.tsx';
+import {TmdbLogoPrimaryShort} from '@/components/svg/TmdbLogoPrimaryShort.tsx';
+import {ImdbRating} from '@/components/ImdbRating.tsx';
+import type {IMediaType} from '@/utils/types.ts';
+import {CsfdRating} from '@/components/CsfdRating.tsx';
 
 export function TmdbDetails({
 	cast,
@@ -21,6 +26,8 @@ export function TmdbDetails({
 	tagline,
 	tmdbLink,
 	videos,
+	mediaType,
+	mediaId,
 }: {
 	cast: Cast[];
 	createdBy?: Crew;
@@ -39,6 +46,8 @@ export function TmdbDetails({
 	tagline: string;
 	tmdbLink: string;
 	videos: Video[];
+	mediaType: IMediaType;
+	mediaId: string;
 }) {
 	return (
 		<div className="flex min-w-0 flex-col gap-4 md:flex-row">
@@ -113,6 +122,55 @@ export function TmdbDetails({
 							))}
 					</ol>
 				</Card>
+
+				{/*	@TODO images and videos */}
+			</section>
+
+			<section className="flex shrink-0 flex-col items-stretch gap-4 md:w-1/3 xl:w-1/5">
+				<Card title={<SectionHeading>Rating</SectionHeading>} bodyClass="gap-8">
+					<div className="flex flex-col gap-6">
+						<RatingRow href={tmdbLink} rating={Math.round(voteAverage * 10)} count={voteCount}>
+							<TmdbLogoPrimaryShort className="h-12" />
+						</RatingRow>
+
+						{imdbId && <ImdbRating imdbId={imdbId} />}
+
+						<CsfdRating mediaType={mediaType} mediaId={mediaId} />
+					</div>
+				</Card>
+
+				{keywords.length && (
+					<Card title={<SectionHeading>Keywords</SectionHeading>} bodyClass="gap-6">
+						<div className="flex flex-wrap gap-2">
+							{keywords.map((keyword) => (
+								<span key={keyword.id} className="badge badge-secondary">
+									{keyword.name}
+								</span>
+							))}
+						</div>
+					</Card>
+				)}
+
+				{networks?.length && (
+					<Card
+						title={<SectionHeading>Network{networks.length > 1 && <span>s</span>}</SectionHeading>}
+						bodyClass="gap-6"
+					>
+						<div className="flex flex-col items-center gap-2">
+							{networks.map((network) => (
+								<img
+									key={network.id}
+									loading="lazy"
+									src={`https://image.tmdb.org/t/p/w200${network.logo_path}`}
+									width="200"
+									height="100"
+									alt={network.name}
+									title={network.name}
+								/>
+							))}
+						</div>
+					</Card>
+				)}
 			</section>
 		</div>
 	);

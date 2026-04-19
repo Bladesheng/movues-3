@@ -2,6 +2,7 @@ import {Link} from '@tanstack/react-router';
 import {PosterCard} from '@/components/PosterCard.tsx';
 import {Pagination} from '@/components/Pagination.tsx';
 import {Filters} from '@/components/Filters.tsx';
+import type {IMediaType} from '@/utils/types.ts';
 
 export function MediaGrid({
 	media,
@@ -19,7 +20,7 @@ export function MediaGrid({
 	}[];
 	currentPage: number;
 	maxPage: number;
-	mediaType: 'movie' | 'tv';
+	mediaType: IMediaType;
 }) {
 	return (
 		<div>
