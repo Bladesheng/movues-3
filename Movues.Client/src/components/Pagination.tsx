@@ -17,14 +17,14 @@ export function Pagination({
 				to={linkTo}
 				from={linkTo === '/movie' ? '/movie/' : '/tv/'}
 				search={(prev) => ({...prev, page: currentPage - 1})}
-				className={`join-item btn ${currentPage === 1 ? 'btn-disabled' : ''}`}
+				className={`btn join-item ${currentPage === 1 ? 'btn-disabled' : ''}`}
 			>
 				« Previous
 			</Link>
 
 			{pages.map((page, i) =>
 				page === '...' ? (
-					<span key={`dots-${i}`} className="join-item btn btn-disabled">
+					<span key={`dots-${i}`} className="btn btn-disabled join-item">
 						...
 					</span>
 				) : (
@@ -33,7 +33,7 @@ export function Pagination({
 						to={linkTo}
 						from={linkTo === '/movie' ? '/movie/' : '/tv/'}
 						search={(prev) => ({...prev, page: page})}
-						className={`join-item btn ${page === currentPage ? 'btn-active' : ''}`}
+						className={`btn join-item ${page === currentPage ? 'btn-active' : ''}`}
 					>
 						{page}
 					</Link>
@@ -44,7 +44,7 @@ export function Pagination({
 				to={linkTo}
 				from={linkTo === '/movie' ? '/movie/' : '/tv/'}
 				search={(prev) => ({...prev, page: currentPage + 1})}
-				className={`join-item btn ${currentPage >= maxPage ? 'btn-disabled' : ''}`}
+				className={`btn join-item ${currentPage >= maxPage ? 'btn-disabled' : ''}`}
 			>
 				Next »
 			</Link>
