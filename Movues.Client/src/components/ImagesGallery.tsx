@@ -1,5 +1,5 @@
 import type {Images} from 'tmdb-ts';
-import {Fragment} from "react";
+import {Fragment} from 'react';
 
 export function ImagesGallery({images}: {images: Omit<Images, 'id'>}) {
 	const groupsWithImages = Object.entries(images).filter(([_groupName, group]) => group.length);

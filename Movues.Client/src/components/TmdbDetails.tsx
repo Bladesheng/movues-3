@@ -10,6 +10,8 @@ import {CsfdRating} from '@/components/CsfdRating.tsx';
 import {ImagesCard} from '@/components/ImagesCard.tsx';
 import {useNavigate, useRouterState} from '@tanstack/react-router';
 import {ImagesGallery} from '@/components/ImagesGallery.tsx';
+import {VideosCard} from '@/components/VideosCard.tsx';
+import {VideosGallery} from '@/components/VideosGallery.tsx';
 
 export function TmdbDetails({
 	cast,
@@ -52,8 +54,7 @@ export function TmdbDetails({
 	mediaType: IMediaType;
 	mediaId: string;
 }) {
-	const from = mediaType === 'movie' ? '/movie/' : '/tv/';
-	const navigate = useNavigate({from});
+	const navigate = useNavigate();
 	const routerState = useRouterState();
 
 	const hash = routerState.location.hash.replace('#', '');
@@ -175,14 +176,14 @@ export function TmdbDetails({
 
 				{activeTab === 'overview' && (
 					<>
-						videos card todo
+						<VideosCard videos={videos} onClickMore={() => changeTab('videos')} />
 						<ImagesCard images={images} onClickMore={() => changeTab('images')} />
 					</>
 				)}
 
 				{activeTab === 'images' && <ImagesGallery images={images} />}
 
-				{activeTab === 'videos' && <>videos gallery todo</>}
+				{activeTab === 'videos' && <VideosGallery videos={videos} />}
 			</section>
 
 			<section className="flex shrink-0 flex-col items-stretch gap-4 md:w-1/3 xl:w-1/5">
