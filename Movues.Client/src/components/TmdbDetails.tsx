@@ -7,6 +7,9 @@ import {TmdbLogoPrimaryShort} from '@/components/svg/TmdbLogoPrimaryShort.tsx';
 import {ImdbRating} from '@/components/ImdbRating.tsx';
 import type {IMediaType} from '@/utils/types.ts';
 import {CsfdRating} from '@/components/CsfdRating.tsx';
+import {ImagesCard} from '@/components/ImagesCard.tsx';
+import {useNavigate, useRouterState} from '@tanstack/react-router';
+import {ImagesGallery} from '@/components/ImagesGallery.tsx';
 
 export function TmdbDetails({
 	cast,
@@ -49,6 +52,23 @@ export function TmdbDetails({
 	mediaType: IMediaType;
 	mediaId: string;
 }) {
+	const from = mediaType === 'movie' ? '/movie/' : '/tv/';
+	const navigate = useNavigate({from});
+	const routerState = useRouterState();
+
+	const hash = routerState.location.hash.replace('#', '');
+	const activeTab = hash === 'images' || hash === 'videos' ? hash : 'overview';
+
+	const imagesCount = Object.values(images).reduce((acc, group) => acc + group.length, 0);
+
+	async function changeTab(tab: 'overview' | 'images' | 'videos') {
+		await navigate({
+			hash: tab === 'overview' ? '' : tab,
+			replace: true,
+			resetScroll: false,
+		});
+	}
+
 	return (
 		<div className="flex min-w-0 flex-col gap-4 md:flex-row">
 			<section className="flex min-w-0 flex-col gap-4">
@@ -123,7 +143,46 @@ export function TmdbDetails({
 					</ol>
 				</Card>
 
-				{/*	@TODO images and videos */}
+				<div role="tablist" className="tabs-border tabs">
+					<button
+						role="tab"
+						className={`tab ${activeTab === 'overview' ? 'tab-active' : ''}`}
+						onClick={() => changeTab('overview')}
+					>
+						Overview
+					</button>
+
+					{videos.length && (
+						<button
+							role="tab"
+							className={`tab ${activeTab === 'videos' ? 'tab-active' : ''}`}
+							onClick={() => changeTab('videos')}
+						>
+							Videos ({videos.length})
+						</button>
+					)}
+
+					{imagesCount && (
+						<button
+							role="tab"
+							className={`tab ${activeTab === 'images' ? 'tab-active' : ''}`}
+							onClick={() => changeTab('images')}
+						>
+							Images ({imagesCount})
+						</button>
+					)}
+				</div>
+
+				{activeTab === 'overview' && (
+					<>
+						videos card todo
+						<ImagesCard images={images} onClickMore={() => changeTab('images')} />
+					</>
+				)}
+
+				{activeTab === 'images' && <ImagesGallery images={images} />}
+
+				{activeTab === 'videos' && <>videos gallery todo</>}
 			</section>
 
 			<section className="flex shrink-0 flex-col items-stretch gap-4 md:w-1/3 xl:w-1/5">

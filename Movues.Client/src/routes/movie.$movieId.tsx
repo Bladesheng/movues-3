@@ -57,8 +57,8 @@ function MovieDetail() {
 				imdbId={tmdb.imdb_id}
 				mediaType="movie"
 				mediaId={movieId}
-				// images={}
-				// videos={}
+				images={tmdb.images}
+				videos={tmdb.videos.results.filter((video) => video.site === 'YouTube')}
 			/>
 		</main>
 	);
