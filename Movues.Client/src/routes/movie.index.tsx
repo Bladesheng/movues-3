@@ -3,6 +3,7 @@ import {genresQueryOptions, moviesQueryOptions} from '@/utils/queries.ts';
 import {useSuspenseQuery} from '@tanstack/react-query';
 import {MediaGrid} from '@/components/MediaGrid.tsx';
 import {searchSchema} from '@/utils/schema.ts';
+import {pageTitle} from "@/utils/utils.ts";
 
 export const Route = createFileRoute('/movie/')({
 	component: MovieIndex,
@@ -32,6 +33,10 @@ export const Route = createFileRoute('/movie/')({
 				})
 			),
 		]),
+
+	head: () => ({
+		meta: [{title: pageTitle('Movies')}],
+	}),
 });
 
 function MovieIndex() {
@@ -51,8 +56,6 @@ function MovieIndex() {
 
 	return (
 		<main>
-			movie index
-			<hr />
 			<div>
 				<MediaGrid
 					mediaType="movie"

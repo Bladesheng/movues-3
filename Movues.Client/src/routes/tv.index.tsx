@@ -3,6 +3,7 @@ import {genresQueryOptions, tvQueryOptions} from '@/utils/queries.ts';
 import {useSuspenseQuery} from '@tanstack/react-query';
 import {searchSchema} from '@/utils/schema.ts';
 import {MediaGrid} from '@/components/MediaGrid.tsx';
+import {pageTitle} from "@/utils/utils.ts";
 
 export const Route = createFileRoute('/tv/')({
 	component: TvIndex,
@@ -32,6 +33,10 @@ export const Route = createFileRoute('/tv/')({
 				})
 			),
 		]),
+
+	head: () => ({
+		meta: [{title: pageTitle('TV')}],
+	}),
 });
 
 function TvIndex() {
@@ -51,8 +56,6 @@ function TvIndex() {
 
 	return (
 		<main>
-			tv index
-			<hr />
 			<div>
 				<MediaGrid
 					mediaType="tv"

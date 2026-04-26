@@ -2,6 +2,7 @@ import {createFileRoute} from '@tanstack/react-router';
 import {csfdDetailQueryOptions, tmdbMovieDetailQueryOptions} from '@/utils/queries.ts';
 import {TmdbDetails} from '@/components/TmdbDetails.tsx';
 import {useSuspenseQuery} from '@tanstack/react-query';
+import {pageTitle} from '@/utils/utils.ts';
 
 export const Route = createFileRoute('/movie/$movieId')({
 	component: MovieDetail,
@@ -16,6 +17,10 @@ export const Route = createFileRoute('/movie/$movieId')({
 				})
 			),
 		]),
+
+	head: ({loaderData}) => ({
+		meta: [{title: pageTitle(loaderData?.[0]?.title ?? 'Movie')}],
+	}),
 });
 
 function MovieDetail() {

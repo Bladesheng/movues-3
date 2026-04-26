@@ -1,7 +1,7 @@
 {
 	"$schema": "./node_modules/oxlint/configuration_schema.json",
 	"plugins": ["typescript", "unicorn", "oxc", "react", "react-perf"],
-	"jsPlugins": ["@tanstack/eslint-plugin-query"],
+	"jsPlugins": ["@tanstack/eslint-plugin-query", "@tanstack/eslint-plugin-router"],
 	"categories": {
 		"correctness": "error"
 	},
@@ -13,7 +13,8 @@
 		"@tanstack/query/infinite-query-property-order": "error",
 		"@tanstack/query/no-void-query-fn": "error",
 		"@tanstack/query/mutation-property-order": "error",
-		"@tanstack/query/prefer-query-options": "warn"
+		"@tanstack/query/prefer-query-options": "warn",
+		"@tanstack/router/create-route-property-order": "error"
 	},
 	"env": {
 		"builtin": true
