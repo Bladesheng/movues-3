@@ -47,7 +47,7 @@ export function Filters({mediaType}: {mediaType: IMediaType}) {
 	}
 
 	return (
-		<div>
+		<div className="flex min-w-64 flex-col gap-4">
 			Sort by
 			<div className="flex items-center gap-2">
 				<input
