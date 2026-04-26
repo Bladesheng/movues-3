@@ -1,6 +1,6 @@
 import {queryOptions} from '@tanstack/react-query';
 import type {ISearchSchema} from '@/utils/schema.ts';
-import type {AppendToResponse, MovieDetails} from 'tmdb-ts';
+import type {AppendToResponse, Keyword, MovieDetails, TvShowDetails} from 'tmdb-ts';
 import type {IMediaType} from '@/utils/types.ts';
 
 type IGenre = {
@@ -50,11 +50,20 @@ type IImdbDetailResponse = {
 	voteCount: string;
 };
 
-type ITmdbDetailResponse = AppendToResponse<
+type ITmdbMovieDetailResponse = AppendToResponse<
 	MovieDetails,
 	('videos' | 'credits' | 'keywords' | 'images' | 'external_ids')[],
 	'movie'
 >;
+
+type ITmdbTvDetailResponse = AppendToResponse<
+	TvShowDetails,
+	('videos' | 'credits' | 'keywords' | 'images' | 'external_ids')[],
+	'tvShow'
+> & {
+	// tmdb-ts is wrong here - the keywords are under results
+	keywords: {results: Keyword[]};
+};
 
 const baseUrl = 'http://localhost:5017';
 
@@ -90,12 +99,23 @@ export function tvQueryOptions({searchParams}: {searchParams: ISearchSchema}) {
 	});
 }
 
-export function tmdbDetailQueryOptions({mediaType, id}: {mediaType: IMediaType; id: string}) {
+export function tmdbMovieDetailQueryOptions({id}: {id: string}) {
 	return queryOptions({
-		queryKey: ['tmdb', 'detail', mediaType, id],
+		queryKey: ['tmdb movie detail', id],
 		queryFn: async () => {
-			const res = await fetch(`${baseUrl}/tmdb/${mediaType}/${id}`);
-			const data: ITmdbDetailResponse = await res.json();
+			const res = await fetch(`${baseUrl}/tmdb/movie/${id}`);
+			const data: ITmdbMovieDetailResponse = await res.json();
+			return data;
+		},
+	});
+}
+
+export function tmdbTvDetailQueryOptions({id}: {id: string}) {
+	return queryOptions({
+		queryKey: ['tmdb tv detail', id],
+		queryFn: async () => {
+			const res = await fetch(`${baseUrl}/tmdb/tv/${id}`);
+			const data: ITmdbTvDetailResponse = await res.json();
 			return data;
 		},
 	});

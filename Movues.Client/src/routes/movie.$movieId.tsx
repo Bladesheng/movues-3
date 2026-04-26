@@ -1,5 +1,5 @@
 import {createFileRoute} from '@tanstack/react-router';
-import {csfdDetailQueryOptions, tmdbDetailQueryOptions} from '@/utils/queries.ts';
+import {csfdDetailQueryOptions, tmdbMovieDetailQueryOptions} from '@/utils/queries.ts';
 import {TmdbDetails} from '@/components/TmdbDetails.tsx';
 import {useSuspenseQuery} from '@tanstack/react-query';
 
@@ -8,12 +8,7 @@ export const Route = createFileRoute('/movie/$movieId')({
 
 	loader: ({context, params}) =>
 		Promise.all([
-			context.queryClient.ensureQueryData(
-				tmdbDetailQueryOptions({
-					mediaType: 'movie',
-					id: params.movieId,
-				})
-			),
+			context.queryClient.ensureQueryData(tmdbMovieDetailQueryOptions({id: params.movieId})),
 			context.queryClient.ensureQueryData(
 				csfdDetailQueryOptions({
 					mediaType: 'movie',
@@ -26,12 +21,7 @@ export const Route = createFileRoute('/movie/$movieId')({
 function MovieDetail() {
 	const {movieId} = Route.useParams();
 
-	const {data: tmdb} = useSuspenseQuery(
-		tmdbDetailQueryOptions({
-			mediaType: 'movie',
-			id: movieId,
-		})
-	);
+	const {data: tmdb} = useSuspenseQuery(tmdbMovieDetailQueryOptions({id: movieId}));
 
 	const hours = Math.floor(tmdb.runtime / 60);
 	const minutes = Math.floor(tmdb.runtime % 60);
@@ -39,7 +29,6 @@ function MovieDetail() {
 
 	return (
 		<main>
-			movie detail {movieId}
 			<TmdbDetails
 				cast={tmdb.credits.cast.slice(0, 10)}
 				createdBy={tmdb.credits.crew[0]}
