@@ -55,7 +55,6 @@ export function Filters({mediaType}: {mediaType: IMediaType}) {
 					id="order-release_date"
 					type="radio"
 					className="radio"
-					name="sort"
 					onChange={onOrderChange}
 					checked={order === 'release_date'}
 				/>
@@ -67,7 +66,6 @@ export function Filters({mediaType}: {mediaType: IMediaType}) {
 					id="order-popularity"
 					type="radio"
 					className="radio"
-					name="sort"
 					onChange={onOrderChange}
 					checked={order === 'popularity'}
 				/>
