@@ -1,9 +1,10 @@
 import {useNavigate, useSearch} from '@tanstack/react-router';
-import type {ChangeEvent} from 'react';
+import {type ChangeEvent, startTransition, useOptimistic} from 'react';
 import {useSuspenseQuery} from '@tanstack/react-query';
 import {genresQueryOptions} from '@/utils/queries.ts';
 import {SliderWithInput} from '@/components/SliderWithInput.tsx';
 import type {IMediaType} from '@/utils/types.ts';
+import {useAsyncDebouncer} from "@tanstack/react-pacer";
 
 export function Filters({mediaType}: {mediaType: IMediaType}) {
 	const from = mediaType === 'movie' ? '/movie/' : '/tv/';
@@ -12,39 +13,87 @@ export function Filters({mediaType}: {mediaType: IMediaType}) {
 
 	const {order, popularity, age, genres} = useSearch({from});
 
+	const [optimisticOrder, setOptimisticOrder] = useOptimistic(order);
+	const [optimisticPopularity, setOptimisticPopularity] = useOptimistic(popularity);
+	const [optimisticAge, setOptimisticAge] = useOptimistic(age);
+	const [optimisticGenres, setOptimisticGenres] = useOptimistic(genres);
+
 	const genresQuery = useSuspenseQuery({
 		...genresQueryOptions,
 		select: (data) => data.filter((genre) => (mediaType === 'movie' ? genre.movie : genre.tv)),
 	});
 
 	async function onOrderChange(e: ChangeEvent<HTMLInputElement>) {
-		await navigate({
-			search: (prev) => ({
-				...prev,
-				order: e.currentTarget.value as 'popularity' | 'release_date',
-			}),
+		startTransition(async () => {
+			const value = e.currentTarget.value as 'popularity' | 'release_date';
+			setOptimisticOrder(value);
+			await navigate({
+				search: (prev) => ({
+					...prev,
+					order: value,
+				}),
+			});
 		});
 	}
 
 	async function onGenresChange(e: ChangeEvent<HTMLInputElement>) {
-		const genreId = parseInt(e.currentTarget.value);
-
-		if (e.currentTarget.checked) {
-			await navigate({
-				search: (prev) => ({
-					...prev,
-					genres: [...prev.genres, genreId],
-				}),
-			});
-		} else {
-			await navigate({
-				search: (prev) => ({
-					...prev,
-					genres: prev.genres.filter((id) => id !== genreId),
-				}),
-			});
-		}
+		startTransition(async () => {
+			const genreId = parseInt(e.currentTarget.value);
+			if (e.currentTarget.checked) {
+				setOptimisticGenres((prev) => [...prev, genreId]);
+				await navigate({
+					search: (prev) => ({
+						...prev,
+						genres: [...prev.genres, genreId],
+					}),
+				});
+			} else {
+				setOptimisticGenres((prev) => prev.filter((id) => id !== genreId));
+				await navigate({
+					search: (prev) => ({
+						...prev,
+						genres: prev.genres.filter((id) => id !== genreId),
+					}),
+				});
+			}
+		});
 	}
+
+	function onPopularityChange(v: number) {
+		startTransition(async () => {
+			setOptimisticPopularity(v);
+			await debouncedPopularityNavigate.maybeExecute(v);
+		});
+	}
+
+	function onAgeChange(v: number) {
+		startTransition(async () => {
+			setOptimisticAge(v);
+			await debouncedAgeNavigate.maybeExecute(v);
+		});
+	}
+
+	const debouncedPopularityNavigate = useAsyncDebouncer(
+		(v: number) =>
+			navigate({
+				search: (prev) => ({
+					...prev,
+					popularity: v,
+				}),
+			}),
+		{wait: 200}
+	);
+
+	const debouncedAgeNavigate = useAsyncDebouncer(
+		(v: number) =>
+			navigate({
+				search: (prev) => ({
+					...prev,
+					age: v,
+				}),
+			}),
+		{wait: 200}
+	);
 
 	return (
 		<div className="flex min-w-64 flex-col gap-4">
@@ -56,7 +105,7 @@ export function Filters({mediaType}: {mediaType: IMediaType}) {
 					type="radio"
 					className="radio"
 					onChange={onOrderChange}
-					checked={order === 'release_date'}
+					checked={optimisticOrder === 'release_date'}
 				/>
 				<label htmlFor="order-release_date">Release date</label>
 			</div>
@@ -67,7 +116,7 @@ export function Filters({mediaType}: {mediaType: IMediaType}) {
 					type="radio"
 					className="radio"
 					onChange={onOrderChange}
-					checked={order === 'popularity'}
+					checked={optimisticOrder === 'popularity'}
 				/>
 				<label htmlFor="order-popularity">Popularity</label>
 			</div>
@@ -80,7 +129,7 @@ export function Filters({mediaType}: {mediaType: IMediaType}) {
 							id={`genre-${genre.id}`}
 							type="checkbox"
 							className="checkbox"
-							checked={genres.includes(genre.id)}
+							checked={optimisticGenres.includes(genre.id)}
 							onChange={onGenresChange}
 						/>
 
@@ -93,29 +142,15 @@ export function Filters({mediaType}: {mediaType: IMediaType}) {
 				label="Minimum popularity"
 				max={200}
 				step={5}
-				value={popularity}
-				onChange={async (v) => {
-					await navigate({
-						search: (prev) => ({
-							...prev,
-							popularity: v,
-						}),
-					});
-				}}
+				value={optimisticPopularity}
+				onChange={onPopularityChange}
 			/>
 			<SliderWithInput
 				id="age"
 				label={`Max. ${mediaType} age (days)`}
 				max={90}
-				value={age}
-				onChange={async (v) => {
-					await navigate({
-						search: (prev) => ({
-							...prev,
-							age: v,
-						}),
-					});
-				}}
+				value={optimisticAge}
+				onChange={onAgeChange}
 			/>
 		</div>
 	);
