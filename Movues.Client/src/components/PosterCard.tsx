@@ -1,4 +1,5 @@
 import {getDaysLeft, getFullDateFormatted} from '@/utils/date.ts';
+import {useLocale} from "@/components/LocaleContext.tsx";
 
 export function PosterCard({
 	name,
@@ -13,6 +14,8 @@ export function PosterCard({
 	voteAverage: number;
 	releaseDate: Date;
 }) {
+	const {locale} = useLocale();
+
 	return (
 		<div className="group relative flex h-full flex-col overflow-hidden rounded border border-gray-300 dark:border-gray-600">
 			<div className="relative flex grow overflow-hidden">
@@ -49,7 +52,7 @@ export function PosterCard({
 				<span className="group-hover:hidden">{getDaysLeft(releaseDate)}</span>
 
 				<span className="hidden text-sm group-hover:inline">
-					{getFullDateFormatted(releaseDate, navigator.language)}
+					{getFullDateFormatted(releaseDate, locale)}
 				</span>
 			</div>
 

@@ -55,15 +55,13 @@ function MovieIndex() {
 	);
 
 	return (
-		<main>
-			<div>
-				<MediaGrid
-					mediaType="movie"
-					media={moviesQuery.data.movies}
-					currentPage={moviesQuery.data.currentPage}
-					maxPage={moviesQuery.data.pageCount}
-				/>
-			</div>
+		<main className="m-4">
+			<MediaGrid
+				mediaType="movie"
+				media={moviesQuery.data.movies}
+				currentPage={moviesQuery.data.currentPage}
+				maxPage={moviesQuery.data.pageCount}
+			/>
 		</main>
 	);
 }

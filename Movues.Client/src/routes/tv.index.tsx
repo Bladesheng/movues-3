@@ -55,15 +55,13 @@ function TvIndex() {
 	);
 
 	return (
-		<main>
-			<div>
-				<MediaGrid
-					mediaType="tv"
-					media={tvQuery.data.tvSeries}
-					currentPage={tvQuery.data.currentPage}
-					maxPage={tvQuery.data.pageCount}
-				/>
-			</div>
+		<main className="m-4">
+			<MediaGrid
+				mediaType="tv"
+				media={tvQuery.data.tvSeries}
+				currentPage={tvQuery.data.currentPage}
+				maxPage={tvQuery.data.pageCount}
+			/>
 		</main>
 	);
 }

@@ -4,6 +4,7 @@ import {createRouter, RouterProvider} from '@tanstack/react-router';
 import {routeTree} from './routeTree.gen';
 import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
 import {BProgress} from '@bprogress/core';
+import {LocaleProvider} from '@/components/LocaleContext.tsx';
 
 const queryClient = new QueryClient();
 
@@ -47,7 +48,9 @@ if (!rootElement.innerHTML) {
 	root.render(
 		<StrictMode>
 			<QueryClientProvider client={queryClient}>
-				<RouterProvider router={router} />
+				<LocaleProvider>
+					<RouterProvider router={router} />
+				</LocaleProvider>
 			</QueryClientProvider>
 		</StrictMode>
 	);

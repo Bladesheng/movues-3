@@ -33,7 +33,7 @@ function MovieDetail() {
 	const runtimeText = `${hours} h ${minutes} min`;
 
 	return (
-		<main>
+		<main className="m-4">
 			<TmdbDetails
 				cast={tmdb.credits.cast.slice(0, 10)}
 				createdBy={tmdb.credits.crew[0]}

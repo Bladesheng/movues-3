@@ -12,6 +12,7 @@ import {useNavigate, useRouterState} from '@tanstack/react-router';
 import {ImagesGallery} from '@/components/ImagesGallery.tsx';
 import {VideosCard} from '@/components/VideosCard.tsx';
 import {VideosGallery} from '@/components/VideosGallery.tsx';
+import {useLocale} from "@/components/LocaleContext.tsx";
 
 export function TmdbDetails({
 	cast,
@@ -54,6 +55,7 @@ export function TmdbDetails({
 	mediaType: IMediaType;
 	mediaId: string;
 }) {
+	const {locale} = useLocale();
 	const navigate = useNavigate();
 	const routerState = useRouterState();
 
@@ -97,7 +99,7 @@ export function TmdbDetails({
 							</div>
 
 							<div title="Release date">
-								{getFullDateFormatted(releaseDate, navigator.language)} ({getDaysLeft(releaseDate)})
+								{getFullDateFormatted(releaseDate, locale)} ({getDaysLeft(releaseDate)})
 							</div>
 
 							<div className="h-6 w-50">{runtimeText}</div>
