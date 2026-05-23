@@ -13,6 +13,7 @@ import {ImagesGallery} from '@/components/ImagesGallery.tsx';
 import {VideosCard} from '@/components/VideosCard.tsx';
 import {VideosGallery} from '@/components/VideosGallery.tsx';
 import {useLocale} from "@/components/LocaleContext.tsx";
+import {srcset} from "@/utils/utils.ts";
 
 export function TmdbDetails({
 	cast,
@@ -84,6 +85,13 @@ export function TmdbDetails({
 								height="600"
 								alt="poster"
 								className="w-auto self-start overflow-hidden rounded @2xl:row-span-2"
+								srcSet={srcset.poster(posterPath)}
+								sizes="
+									(max-width: 400px) 92px,
+									(max-width: 500px) 154px,
+									(max-width: 800px) 185px,
+									200px
+								"
 							/>
 						)}
 

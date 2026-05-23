@@ -1,5 +1,6 @@
 import {getDaysLeft, getFullDateFormatted} from '@/utils/date.ts';
-import {useLocale} from "@/components/LocaleContext.tsx";
+import {useLocale} from '@/components/LocaleContext.tsx';
+import {srcset} from '@/utils/utils.ts';
 
 export function PosterCard({
 	name,
@@ -26,6 +27,12 @@ export function PosterCard({
 					height="600"
 					alt="show poster"
 					className="object-cover duration-200 group-hover:scale-105"
+					srcSet={srcset.poster(posterPath)}
+					sizes="
+						(max-width: 370px) 300px,
+						(max-width: 1180px) 200px,
+						185px
+					"
 				/>
 
 				<div className="bg-opacity-50 absolute bottom-0 left-0 rounded-tr bg-black px-1 py-0.5 text-white">

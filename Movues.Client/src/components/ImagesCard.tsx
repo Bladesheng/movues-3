@@ -1,6 +1,7 @@
 import type {Images} from 'tmdb-ts';
 import {Card} from '@/components/Card.tsx';
 import {SectionHeading} from '@/components/SectionHeading.tsx';
+import {srcset} from "@/utils/utils.ts";
 
 export function ImagesCard({
 	images,
@@ -51,6 +52,12 @@ export function ImagesCard({
 						height={1280 / image.aspect_ratio}
 						alt=""
 						className="overflow-hidden rounded"
+						srcSet={srcset.backdrop(image.file_path)}
+						sizes="
+							(max-width: 380px) 300px,
+							(max-width: 1160px) 780px,
+							1280px
+						"
 					/>
 				))}
 			</div>
