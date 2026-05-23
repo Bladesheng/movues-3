@@ -36,6 +36,7 @@ export function Header() {
 							to="/settings"
 							className="btn btn-circle text-xl btn-ghost"
 							activeProps={{className: 'btn-active'}}
+							aria-label="settings"
 						>
 							<span className="icon-[heroicons--cog-6-tooth]"></span>
 						</Link>
