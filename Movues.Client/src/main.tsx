@@ -26,6 +26,8 @@ declare module '@tanstack/react-router' {
 	}
 }
 
+let timeout: number | undefined = undefined;
+
 BProgress.configure({
 	showSpinner: false,
 });
@@ -33,12 +35,17 @@ BProgress.configure({
 router.subscribe('onBeforeNavigate', ({fromLocation}) => {
 	// Don't show progress on initial page load.
 	if (fromLocation) {
-		BProgress.start();
+		clearTimeout(timeout);
+		timeout = window.setTimeout(() => BProgress.start(), 250);
 	}
 });
 
 router.subscribe('onResolved', () => {
-	BProgress.done();
+	clearTimeout(timeout);
+
+	if (BProgress.isStarted()) {
+		BProgress.done();
+	}
 });
 
 const rootElement = document.getElementById('app')!;
