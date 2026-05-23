@@ -1,8 +1,9 @@
 import {StrictMode} from 'react';
 import ReactDOM from 'react-dom/client';
-import {RouterProvider, createRouter} from '@tanstack/react-router';
+import {createRouter, RouterProvider} from '@tanstack/react-router';
 import {routeTree} from './routeTree.gen';
 import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
+import {BProgress} from '@bprogress/core';
 
 const queryClient = new QueryClient();
 
@@ -23,6 +24,21 @@ declare module '@tanstack/react-router' {
 		router: typeof router;
 	}
 }
+
+BProgress.configure({
+	showSpinner: false,
+});
+
+router.subscribe('onBeforeNavigate', ({fromLocation}) => {
+	// Don't show progress on initial page load.
+	if (fromLocation) {
+		BProgress.start();
+	}
+});
+
+router.subscribe('onResolved', () => {
+	BProgress.done();
+});
 
 const rootElement = document.getElementById('app')!;
 
