@@ -120,6 +120,21 @@ export function Filters({mediaType}: {mediaType: IMediaType}) {
 				/>
 				<label htmlFor="order-popularity">Popularity</label>
 			</div>
+			<SliderWithInput
+				id="popularity"
+				label="Minimum popularity"
+				max={200}
+				step={5}
+				value={optimisticPopularity}
+				onChange={onPopularityChange}
+			/>
+			<SliderWithInput
+				id="age"
+				label={`Max. ${mediaType} age (days)`}
+				max={90}
+				value={optimisticAge}
+				onChange={onAgeChange}
+			/>
 			Genres
 			<div className="flex flex-col gap-2">
 				{genresQuery.data.map((genre) => (
@@ -137,21 +152,7 @@ export function Filters({mediaType}: {mediaType: IMediaType}) {
 					</div>
 				))}
 			</div>
-			<SliderWithInput
-				id="popularity"
-				label="Minimum popularity"
-				max={200}
-				step={5}
-				value={optimisticPopularity}
-				onChange={onPopularityChange}
-			/>
-			<SliderWithInput
-				id="age"
-				label={`Max. ${mediaType} age (days)`}
-				max={90}
-				value={optimisticAge}
-				onChange={onAgeChange}
-			/>
+
 		</div>
 	);
 }
