@@ -1,11 +1,13 @@
 import {useEffect, useState} from 'react';
 
-type ITheme = 'light' | 'dark';
+type ITheme = 'light' | 'night';
 
 const THEME_KEY = 'theme';
 
 export function ThemeToggle() {
-	const [theme, setTheme] = useState<ITheme>((localStorage.getItem(THEME_KEY) ?? 'dark') as ITheme);
+	const [theme, setTheme] = useState<ITheme>(
+		(localStorage.getItem(THEME_KEY) ?? 'night') as ITheme
+	);
 
 	useEffect(() => {
 		document.documentElement.setAttribute('data-theme', theme);
@@ -16,8 +18,8 @@ export function ThemeToggle() {
 		<label className="swap swap-rotate text-2xl">
 			<input
 				type="checkbox"
-				checked={theme === 'dark'}
-				onChange={(e) => setTheme(e.target.checked ? 'dark' : 'light')}
+				checked={theme === 'night'}
+				onChange={(e) => setTheme(e.target.checked ? 'night' : 'light')}
 				aria-label="Toggle dark mode"
 			/>
 			<span className="swap-on icon-[heroicons--moon]" />
