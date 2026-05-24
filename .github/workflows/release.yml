@@ -54,6 +54,7 @@ jobs:
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:
+          # Create new pages project with `pnpx wrangler pages project create PROJECT_NAME`.
           # Get the credentials here:
           # https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/#get-credentials-from-cloudflare
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
