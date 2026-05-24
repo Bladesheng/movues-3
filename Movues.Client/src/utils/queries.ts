@@ -65,7 +65,7 @@ type ITmdbTvDetailResponse = AppendToResponse<
 	keywords: {results: Keyword[]};
 };
 
-const baseUrl = import.meta.env.DEV ? 'http://localhost:5017' : 'https://movues.api.bladesheng.com';
+const baseUrl = import.meta.env.DEV ? 'http://localhost:5017' : 'https://movues-api.bladesheng.com';
 
 export const genresQueryOptions = queryOptions({
 	queryKey: ['genres'],
