@@ -33,7 +33,8 @@ public class CsfdService(
             "https://www.csfd.cz/api/search/autocomplete/",
             new Dictionary<string, string?>
             {
-                ["q"] = name
+                // Anything over 50 characters doesn't work.
+                ["q"] = name[..Math.Min(50, name.Length)]
             }
         );
         var request = new HttpRequestMessage(HttpMethod.Get, url);
