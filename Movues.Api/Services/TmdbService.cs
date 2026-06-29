@@ -1,6 +1,9 @@
+using System.Net;
 using System.Text.Json;
 using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
+using Movues.Api.Data;
 using Movues.Api.Models;
 using Movues.Api.Models.Tmdb;
 
@@ -8,7 +11,8 @@ namespace Movues.Api.Services;
 
 public class TmdbService(
     HttpClient client,
-    IMemoryCache cache
+    IMemoryCache cache,
+    AppDbContext dbContext
 )
 {
     public async Task<TmdbMovieResponse> GetMoviesAsync(int page)
@@ -69,6 +73,23 @@ public class TmdbService(
         );
 
         var response = await client.GetAsync(url);
+
+        // TMDB sometimes returns movies/tv from discover endpoint that return 404 on the same day,
+        // so we'll just delete them.
+        if (response.StatusCode == HttpStatusCode.NotFound)
+        {
+            var idInt = int.Parse(id);
+
+            if (mediaType == MediaType.Movie)
+                await dbContext.Movies.Where(m => m.Id == idInt).ExecuteDeleteAsync();
+            else if (mediaType == MediaType.Tv)
+                await dbContext.TvSeries.Where(t => t.Id == idInt).ExecuteDeleteAsync();
+
+            await dbContext.SaveChangesAsync();
+
+            throw new TmdbNotFoundException(id);
+        }
+
         response.EnsureSuccessStatusCode();
 
         var details = await response.Content.ReadFromJsonAsync<JsonElement>();

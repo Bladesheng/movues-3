@@ -1,0 +1,4 @@
+namespace Movues.Api.Models.Tmdb;
+
+public sealed class TmdbNotFoundException(string id)
+    : Exception($"No TMDB entry found for '{id}'");

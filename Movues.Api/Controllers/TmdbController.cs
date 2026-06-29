@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Movues.Api.Models;
+using Movues.Api.Models.Tmdb;
 using Movues.Api.Services;
 
 namespace Movues.Api.Controllers;
@@ -16,7 +17,14 @@ public class TmdbController(
         string id
     )
     {
-        var details = await tmdbService.GetDetailsAsync(mediaType, id);
-        return Ok(details);
+        try
+        {
+            var details = await tmdbService.GetDetailsAsync(mediaType, id);
+            return Ok(details);
+        }
+        catch (TmdbNotFoundException)
+        {
+            return NotFound();
+        }
     }
 }
