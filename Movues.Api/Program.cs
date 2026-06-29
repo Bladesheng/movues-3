@@ -2,7 +2,10 @@ using System.Net;
 using System.Net.Http.Headers;
 using Microsoft.EntityFrameworkCore;
 using Movues.Api.Data;
-using Movues.Api.Services;
+using Movues.Api.Features.Csfd;
+using Movues.Api.Features.Genres;
+using Movues.Api.Features.Imdb;
+using Movues.Api.Features.Tmdb;
 
 var builder = WebApplication.CreateBuilder(args);
 

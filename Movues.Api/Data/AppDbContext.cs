@@ -1,4 +1,6 @@
-using Movues.Api.Models;
+using Movues.Api.Features.Genres;
+using Movues.Api.Features.Movies;
+using Movues.Api.Features.TvSeries;
 
 namespace Movues.Api.Data;
 
@@ -14,5 +16,5 @@ public class AppDbContext : DbContext
 
     public virtual DbSet<Movie> Movies { get; set; }
 
-    public virtual DbSet<TvSeries> TvSeries { get; set; }
+    public virtual DbSet<TvShow> TvSeries { get; set; }
 }
