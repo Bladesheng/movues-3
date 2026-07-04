@@ -18,13 +18,20 @@ public class ImportService(
 
         do
         {
-            using var scope = scopeFactory.CreateScope();
-            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            try
+            {
+                using var scope = scopeFactory.CreateScope();
+                var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-            await ImportMoviesAsync(dbContext);
-            await ImportTvSeriesAsync(dbContext);
-            await CleanupMoviesAsync(dbContext);
-            await CleanupTvSeriesAsync(dbContext);
+                await ImportMoviesAsync(dbContext);
+                await ImportTvSeriesAsync(dbContext);
+                await CleanupMoviesAsync(dbContext);
+                await CleanupTvSeriesAsync(dbContext);
+            }
+            catch (Exception e)
+            {
+                logger.LogError(e, "Notification job failed.");
+            }
         } while
         (
             await timer.WaitForNextTickAsync(ct)
