@@ -6,7 +6,6 @@ using Movues.Api.Features.TvSeries;
 namespace Movues.Api.Features.Tmdb;
 
 public class ImportService(
-    TmdbService tmdbService,
     IServiceScopeFactory scopeFactory,
     ILogger<ImportService> logger
 )
@@ -22,9 +21,10 @@ public class ImportService(
             {
                 using var scope = scopeFactory.CreateScope();
                 var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+                var tmdbService = scope.ServiceProvider.GetRequiredService<TmdbService>();
 
-                await ImportMoviesAsync(dbContext);
-                await ImportTvSeriesAsync(dbContext);
+                await ImportMoviesAsync(dbContext, tmdbService);
+                await ImportTvSeriesAsync(dbContext, tmdbService);
                 await CleanupMoviesAsync(dbContext);
                 await CleanupTvSeriesAsync(dbContext);
             }
@@ -39,7 +39,7 @@ public class ImportService(
     }
 
 
-    private async Task ImportMoviesAsync(AppDbContext dbContext)
+    private async Task ImportMoviesAsync(AppDbContext dbContext, TmdbService tmdbService)
     {
         logger.LogInformation("[Movies import] Starting import.");
 
@@ -92,7 +92,7 @@ public class ImportService(
         logger.LogInformation("[Movies import] Import done.");
     }
 
-    private async Task ImportTvSeriesAsync(AppDbContext dbContext)
+    private async Task ImportTvSeriesAsync(AppDbContext dbContext, TmdbService tmdbService)
     {
         logger.LogInformation("[TV import] Starting import.");
 
