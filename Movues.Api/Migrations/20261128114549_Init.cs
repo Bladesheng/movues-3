@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
@@ -15,11 +16,11 @@ namespace Movues.Api.Migrations
                 name: "Genres",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    Name = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
-                    Movie = table.Column<bool>(type: "INTEGER", nullable: false),
-                    Tv = table.Column<bool>(type: "INTEGER", nullable: false)
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Name = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
+                    Movie = table.Column<bool>(type: "boolean", nullable: false),
+                    Tv = table.Column<bool>(type: "boolean", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -30,14 +31,14 @@ namespace Movues.Api.Migrations
                 name: "Movies",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    Name = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
-                    PosterPath = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
-                    Popularity = table.Column<int>(type: "INTEGER", nullable: false),
-                    VoteAverage = table.Column<int>(type: "INTEGER", nullable: false),
-                    VoteCount = table.Column<int>(type: "INTEGER", nullable: false),
-                    ReleaseDate = table.Column<DateOnly>(type: "TEXT", nullable: false)
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Name = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
+                    PosterPath = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
+                    Popularity = table.Column<int>(type: "integer", nullable: false),
+                    VoteAverage = table.Column<int>(type: "integer", nullable: false),
+                    VoteCount = table.Column<int>(type: "integer", nullable: false),
+                    ReleaseDate = table.Column<DateOnly>(type: "date", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -48,14 +49,14 @@ namespace Movues.Api.Migrations
                 name: "TvSeries",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    Name = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
-                    PosterPath = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
-                    Popularity = table.Column<int>(type: "INTEGER", nullable: false),
-                    VoteAverage = table.Column<int>(type: "INTEGER", nullable: false),
-                    VoteCount = table.Column<int>(type: "INTEGER", nullable: false),
-                    ReleaseDate = table.Column<DateOnly>(type: "TEXT", nullable: false)
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Name = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
+                    PosterPath = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
+                    Popularity = table.Column<int>(type: "integer", nullable: false),
+                    VoteAverage = table.Column<int>(type: "integer", nullable: false),
+                    VoteCount = table.Column<int>(type: "integer", nullable: false),
+                    ReleaseDate = table.Column<DateOnly>(type: "date", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -66,8 +67,8 @@ namespace Movues.Api.Migrations
                 name: "GenreMovie",
                 columns: table => new
                 {
-                    GenresId = table.Column<int>(type: "INTEGER", nullable: false),
-                    MoviesId = table.Column<int>(type: "INTEGER", nullable: false)
+                    GenresId = table.Column<int>(type: "integer", nullable: false),
+                    MoviesId = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -87,23 +88,23 @@ namespace Movues.Api.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "GenreTvSeries",
+                name: "GenreTvShow",
                 columns: table => new
                 {
-                    GenresId = table.Column<int>(type: "INTEGER", nullable: false),
-                    TvSeriesId = table.Column<int>(type: "INTEGER", nullable: false)
+                    GenresId = table.Column<int>(type: "integer", nullable: false),
+                    TvSeriesId = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_GenreTvSeries", x => new { x.GenresId, x.TvSeriesId });
+                    table.PrimaryKey("PK_GenreTvShow", x => new { x.GenresId, x.TvSeriesId });
                     table.ForeignKey(
-                        name: "FK_GenreTvSeries_Genres_GenresId",
+                        name: "FK_GenreTvShow_Genres_GenresId",
                         column: x => x.GenresId,
                         principalTable: "Genres",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_GenreTvSeries_TvSeries_TvSeriesId",
+                        name: "FK_GenreTvShow_TvSeries_TvSeriesId",
                         column: x => x.TvSeriesId,
                         principalTable: "TvSeries",
                         principalColumn: "Id",
@@ -116,8 +117,8 @@ namespace Movues.Api.Migrations
                 column: "MoviesId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_GenreTvSeries_TvSeriesId",
-                table: "GenreTvSeries",
+                name: "IX_GenreTvShow_TvSeriesId",
+                table: "GenreTvShow",
                 column: "TvSeriesId");
         }
 
@@ -128,7 +129,7 @@ namespace Movues.Api.Migrations
                 name: "GenreMovie");
 
             migrationBuilder.DropTable(
-                name: "GenreTvSeries");
+                name: "GenreTvShow");
 
             migrationBuilder.DropTable(
                 name: "Movies");

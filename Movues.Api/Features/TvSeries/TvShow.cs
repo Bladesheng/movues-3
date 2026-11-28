@@ -1,10 +1,8 @@
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 using Movues.Api.Features.Genres;
 
 namespace Movues.Api.Features.TvSeries;
 
-[Table("TvSeries")]
 public class TvShow
 {
     public int Id { get; set; }

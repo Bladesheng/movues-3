@@ -9,12 +9,12 @@ using Movues.Api.Features.Tmdb;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var connectionString = builder.Configuration.GetConnectionString("DbPath") ??
+var connectionString = builder.Configuration.GetConnectionString("PostgresConnection") ??
                        throw new InvalidOperationException(
-                           "`DbPath` connection string not found");
+                           "`PostgresConnection` connection string not found");
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite(connectionString)
+    options.UseNpgsql(connectionString)
 );
 
 builder.Services.AddMemoryCache();
@@ -67,6 +67,7 @@ app.MapControllers();
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await dbContext.Database.MigrateAsync();
     await new GenreSeeder(dbContext).RunAsync();
 }
 

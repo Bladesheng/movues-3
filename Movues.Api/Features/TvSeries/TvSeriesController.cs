@@ -31,9 +31,9 @@ public class TvSeriesController(
                     .Count(g => genres.Contains(g.Id)) == genres.Count);
 
         if (order == "release_date")
-            query = query.OrderBy(m => m.ReleaseDate);
+            query = query.OrderBy(m => m.ReleaseDate).ThenBy(m => m.Id);
         else
-            query = query.OrderByDescending(m => m.Popularity);
+            query = query.OrderByDescending(m => m.Popularity).ThenBy(m => m.Id);
 
         var totalCount = await query.CountAsync();
         const int pageSize = 65;
