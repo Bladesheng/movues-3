@@ -9,7 +9,7 @@ export function ImdbRating({imdbId}: {imdbId: string}) {
 	return (
 		<RatingRow
 			href={`https://www.imdb.com/title/${imdbId}`}
-			rating={imdb?.rating ? parseInt(imdb.rating) * 10 : '? '}
+			rating={imdb?.rating ? Math.round(imdb.rating * 10) : '? '}
 			count={imdb?.voteCount ? imdb.voteCount : '?'}
 			isLoading={isLoading}
 		>

@@ -21,7 +21,7 @@ builder.Services.AddMemoryCache();
 
 builder.Services.AddControllers();
 
-builder.Services.AddHostedService<ImportService>();
+builder.Services.AddHostedService<TmdbImportService>();
 
 builder.Services.AddHttpClient<TmdbService>(client =>
 {
@@ -32,7 +32,7 @@ builder.Services.AddHttpClient<TmdbService>(client =>
     );
 });
 
-builder.Services.AddScoped<ImdbService>();
+builder.Services.AddHttpClient<ImdbImportService>();
 
 builder.Services.AddScoped<CsfdService>();
 builder.Services.AddHttpClient<CsfdService>()

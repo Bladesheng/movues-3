@@ -1,4 +1,5 @@
 using Movues.Api.Features.Genres;
+using Movues.Api.Features.Imdb;
 using Movues.Api.Features.Movies;
 using Movues.Api.Features.TvSeries;
 
@@ -17,4 +18,6 @@ public class AppDbContext : DbContext
     public virtual DbSet<Movie> Movies { get; set; }
 
     public virtual DbSet<TvShow> TvSeries { get; set; }
+
+    public virtual DbSet<ImdbRating> ImdbRatings { get; set; }
 }

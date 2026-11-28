@@ -1,11 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
+using Movues.Api.Data;
 
 namespace Movues.Api.Features.Imdb;
 
 [ApiController]
 [Route("[controller]")]
 public class ImdbController(
-    ImdbService imdbService
+    AppDbContext dbContext
 ) : ControllerBase
 {
     [HttpGet("{id}")]
@@ -13,7 +14,10 @@ public class ImdbController(
         string id
     )
     {
-        var details = await imdbService.GetDetailsAsync(id);
-        return Ok(details);
+        var rating = await dbContext.ImdbRatings.FindAsync(id);
+        if (rating == null)
+            return NotFound();
+
+        return Ok(new { rating = rating.Rating, voteCount = rating.VoteCount });
     }
 }

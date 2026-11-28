@@ -75,6 +75,14 @@ export function Settings() {
 				</div>
 
 				<small>
+					Information courtesy of IMDb (
+					<a href="https://www.imdb.com" target="_blank" rel="noreferrer" className="underline">
+						https://www.imdb.com
+					</a>
+					). Used with permission.
+				</small>
+
+				<small>
 					<a
 						href="https://github.com/Bladesheng/movues-3"
 						target="_blank"

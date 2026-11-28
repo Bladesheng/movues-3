@@ -1,13 +1,14 @@
 using Microsoft.EntityFrameworkCore;
 using Movues.Api.Data;
+using Movues.Api.Features.Imdb;
 using Movues.Api.Features.Movies;
 using Movues.Api.Features.TvSeries;
 
 namespace Movues.Api.Features.Tmdb;
 
-public class ImportService(
+public class TmdbImportService(
     IServiceScopeFactory scopeFactory,
-    ILogger<ImportService> logger
+    ILogger<TmdbImportService> logger
 )
     : BackgroundService
 {
@@ -30,7 +31,19 @@ public class ImportService(
             }
             catch (Exception e)
             {
-                logger.LogError(e, "Notification job failed.");
+                logger.LogError(e, "[TMDB import] Import failed.");
+            }
+
+            try
+            {
+                using var scope = scopeFactory.CreateScope();
+                var imdbImportService = scope.ServiceProvider.GetRequiredService<ImdbImportService>();
+
+                await imdbImportService.ImportRatingsAsync(ct);
+            }
+            catch (Exception e)
+            {
+                logger.LogError(e, "[IMDb import] Import failed.");
             }
         } while
         (

@@ -46,8 +46,8 @@ type ICsfdDetailResponse = {
 };
 
 type IImdbDetailResponse = {
-	rating: string;
-	voteCount: string;
+	rating: number;
+	voteCount: number;
 };
 
 type ITmdbMovieDetailResponse = AppendToResponse<
@@ -138,9 +138,6 @@ export function imdbDetailQueryOptions({imdbId}: {imdbId: string}) {
 		queryFn: async () => {
 			const res = await fetch(`${baseUrl}/imdb/${imdbId}`);
 			const data: IImdbDetailResponse = await res.json();
-
-			await new Promise((r) => setTimeout(r, 1000));
-
 			return data;
 		},
 	});

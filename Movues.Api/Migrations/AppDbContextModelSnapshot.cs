@@ -76,6 +76,22 @@ namespace Movues.Api.Migrations
                     b.ToTable("Genres");
                 });
 
+            modelBuilder.Entity("Movues.Api.Features.Imdb.ImdbRating", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
+
+                    b.Property<double>("Rating")
+                        .HasColumnType("double precision");
+
+                    b.Property<int>("VoteCount")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ImdbRatings");
+                });
+
             modelBuilder.Entity("Movues.Api.Features.Movies.Movie", b =>
                 {
                     b.Property<int>("Id")
