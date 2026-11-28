@@ -49,7 +49,9 @@ public class CsfdService(
 
         return mediaList
                    // Movies sometimes get delayed - csfd and tmdb release years can be out of sync,
-                   // so we try to pick the one with closest release year.
+                   // so we try to pick the one with closest release year, but ignore anything further
+                   // off than that (it's most likely a different movie with a similar name).
+                   .Where(m => Math.Abs(m.Year - year) <= 1)
                    .MinBy(m => Math.Abs(m.Year - year))?
                    .Link
                ?? throw new CsfdNotFoundException(name, year);
