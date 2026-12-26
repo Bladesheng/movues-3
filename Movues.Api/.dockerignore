@@ -1,0 +1,7 @@
+bin/
+obj/
+appsettings.Development.json
+Dockerfile
+.dockerignore
+compose.yaml
+.env*
